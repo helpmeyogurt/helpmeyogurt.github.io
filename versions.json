@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 07:10 KST",
+ "generated": "2026-11-30 07:28 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -9,6 +9,8 @@
    "pkg": "me.yogurthelp.weather",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 3153,
+   "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
   },
@@ -18,6 +20,8 @@
    "pkg": "me.yogurthelp.news",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 227,
+   "installsMin": 100,
    "note": "",
    "status": "local_ahead"
   },
@@ -27,6 +31,8 @@
    "pkg": "me.yogurthelp.tel",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 17997,
+   "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
   },
@@ -36,6 +42,8 @@
    "pkg": "me.yogurthelp.intrate",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 939,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -45,6 +53,8 @@
    "pkg": "me.yogurthelp.dep",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 6899,
+   "installsMin": 5000,
    "note": "",
    "status": "local_ahead"
   },
@@ -54,6 +64,8 @@
    "pkg": "me.yogurthelp.loan",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 277,
+   "installsMin": 100,
    "note": "",
    "status": "local_ahead"
   },
@@ -63,6 +75,8 @@
    "pkg": "me.yogurthelp.finance",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 487,
+   "installsMin": 100,
    "note": "",
    "status": "local_ahead"
   },
@@ -72,6 +86,8 @@
    "pkg": "me.yogurthelp.stock",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 1019,
+   "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
   },
@@ -81,6 +97,8 @@
    "pkg": "me.yogurthelp.exchange",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 1444,
+   "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
   },
@@ -90,6 +108,8 @@
    "pkg": "me.yogurthelp.realtytrade",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 754,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -99,6 +119,8 @@
    "pkg": "me.yogurthelp.realtyprice",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 18507,
+   "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
   },
@@ -108,6 +130,8 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 22357,
+   "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
   },
@@ -117,6 +141,8 @@
    "pkg": "me.yogurthelp.realtydata",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 40,
+   "installsMin": 10,
    "note": "",
    "status": "local_ahead"
   },
@@ -126,6 +152,8 @@
    "pkg": "me.yogurthelp.law",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 384,
+   "installsMin": 100,
    "note": "",
    "status": "local_ahead"
   },
@@ -135,6 +163,8 @@
    "pkg": "me.yogurthelp.salary",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 42016,
+   "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
   },
@@ -144,6 +174,8 @@
    "pkg": "me.yogurthelp.tax",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 665,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -153,6 +185,8 @@
    "pkg": "me.yogurthelp.phone",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 4017,
+   "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
   },
@@ -162,6 +196,8 @@
    "pkg": "me.yogurthelp.phonemem",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 29,
+   "installsMin": 10,
    "note": "",
    "status": "local_ahead"
   },
@@ -171,6 +207,8 @@
    "pkg": "me.yogurthelp.car",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 216,
+   "installsMin": 100,
    "note": "",
    "status": "local_ahead"
   },
@@ -180,6 +218,8 @@
    "pkg": "me.yogurthelp.movie",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 980,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -189,6 +229,8 @@
    "pkg": "me.yogurthelp.tv",
    "target": "5.2.2",
    "play": "5.2.1",
+   "installs": 1838,
+   "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
   },
@@ -198,6 +240,8 @@
    "pkg": "me.yogurthelp.music",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 989,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -207,6 +251,8 @@
    "pkg": "me.yogurthelp.book",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 541,
+   "installsMin": 500,
    "note": "",
    "status": "local_ahead"
   },
@@ -216,6 +262,8 @@
    "pkg": "me.yogurthelp.perform",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 30,
+   "installsMin": 10,
    "note": "",
    "status": "local_ahead"
   },
@@ -225,6 +273,8 @@
    "pkg": "me.yogurthelp.tool",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 72,
+   "installsMin": 50,
    "note": "",
    "status": "local_ahead"
   },
@@ -234,6 +284,8 @@
    "pkg": "me.yogurthelp.election",
    "target": "5.2.0",
    "play": "5.2.0",
+   "installs": 2405,
+   "installsMin": 1000,
    "note": "",
    "status": "same"
   },
@@ -243,6 +295,8 @@
    "pkg": "me.yogurthelp.tour",
    "target": "5.2.1",
    "play": "5.2.0",
+   "installs": 32,
+   "installsMin": 10,
    "note": "",
    "status": "local_ahead"
   }

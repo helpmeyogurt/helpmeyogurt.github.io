@@ -50,6 +50,11 @@ function get(url) {
   });
 }
 function extractVersion(html) { const m = html.match(/\[\[\["(\d+(?:\.\d+)+)"\]\]/); return m ? m[1] : null; }
+// 설치 수: 페이지 데이터의 ["10,000+",10000,17997] = [표시 문구, 구간 하한, 실제 집계(비공식)]
+function extractInstalls(html) {
+  const m = html.match(/"[\d,]+\+",(\d+),(\d+)/);
+  return m ? { installs: Number(m[2]), installsMin: Number(m[1]) } : { installs: null, installsMin: null };
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function kstStamp() { return new Date(Date.now() + 9 * 3600e3).toISOString().replace('T', ' ').slice(0, 16) + ' KST'; }
 function cmp(a, b) {
@@ -62,17 +67,17 @@ function cmp(a, b) {
 (async () => {
   const out = [];
   for (const a of APPS) {
-    let play = null, note = '';
+    let play = null, note = '', inst = { installs: null, installsMin: null };
     for (let attempt = 0; attempt < 3 && !play; attempt++) {
       if (attempt) await sleep(2500);
       const r = await get(`https://play.google.com/store/apps/details?id=${a.pkg}&hl=ko&gl=kr`);
-      if (r.status === 200) { play = extractVersion(r.body); if (!play) note = '버전 패턴 미검출'; }
+      if (r.status === 200) { play = extractVersion(r.body); inst = extractInstalls(r.body); if (!play) note = '버전 패턴 미검출'; }
       else if (r.status === 404) { note = '스토어에 없음(404)'; break; }
       else note = 'HTTP ' + r.status;
     }
     let status = 'unknown';
     if (play) status = (play === a.target) ? 'same' : (cmp(a.target, play) > 0 ? 'local_ahead' : 'market_ahead');
-    out.push({ key: a.key, name: a.name, pkg: a.pkg, target: a.target, play, note, status });
+    out.push({ key: a.key, name: a.name, pkg: a.pkg, target: a.target, play, installs: inst.installs, installsMin: inst.installsMin, note, status });
     console.log(`  ${a.key.padEnd(12)} target ${String(a.target).padEnd(7)} play ${String(play || '—').padEnd(7)} ${status}`);
     await sleep(400);
   }

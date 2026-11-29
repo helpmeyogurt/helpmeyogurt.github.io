@@ -53,6 +53,7 @@
     <b>상태 설명</b> — <span style="color:var(--up)">▲ 업로드 필요</span>: 우리 버전이 마켓보다 높음(스토어 반영 대기) ·
     <span style="color:var(--warn)">⚠ 마켓이 최신</span>: 마켓이 우리 목표보다 높음(gradle 동기화 필요) ·
     <span style="color:var(--ok)">= 동일</span><br>
+    ※ 다운로드 = Play 페이지 데이터의 실제 설치 집계(비공식, 매시 갱신)이고 아래 줄은 마켓 표시 구간과 다음 구간까지 남은 수.<br>
     ※ '우리 버전'은 마지막 수집기 갱신 시점의 빌드 목표(build.gradle.kts). 마켓만 매시 자동 조회됩니다.
   </div>
 </div>
@@ -60,6 +61,14 @@
 var STORE = "https://play.google.com/store/apps/details?id=";
 function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
 function stLabel(s){ return s==='same'?'= 동일':s==='local_ahead'?'▲ 업로드 필요':s==='market_ahead'?'⚠ 마켓이 최신':'조회 실패'; }
+function korN(n){ if(n>=100000000) return (n/100000000)+'억'; if(n>=10000) return (n/10000)+'만'; if(n>=1000) return (n/1000)+'천'; return String(n); }
+var STEPS=[1,5,10,50,100,500,1000,5000,10000,50000,100000,500000,1000000,5000000,10000000,50000000,100000000];
+function instCell(a){
+  if(a.installs==null) return '—';
+  var next=null; for(var i=0;i<STEPS.length;i++){ if(STEPS[i]>a.installsMin){ next=STEPS[i]; break; } }
+  return '<b>'+a.installs.toLocaleString('ko-KR')+'</b><div class="pkg">'+korN(a.installsMin)+'+'
+    + (next?' · '+korN(next)+'+까지 '+Math.max(0,next-a.installs).toLocaleString('ko-KR'):'')+'</div>';
+}
 function render(d){
   document.getElementById('gen').textContent = d.generated || '—';
   var up=0,warn=0,ok=0;
@@ -69,6 +78,7 @@ function render(d){
       + '<td class="name">'+esc(a.name)+'<div class="pkg">'+esc(a.key)+'</div></td>'
       + '<td class="v">'+esc(a.target||'—')+'</td>'
       + '<td class="v"><a href="'+STORE+encodeURIComponent(a.pkg)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(a.play||(a.note||'—'))+'</a></td>'
+      + '<td class="v">'+instCell(a)+'</td>'
       + '<td><span class="st '+a.status+'">'+stLabel(a.status)+'</span></td>'
       + '</tr>';
   }).join('');
@@ -76,7 +86,7 @@ function render(d){
   document.getElementById('cWarn').textContent=warn;
   document.getElementById('cOk').textContent=ok;
   document.getElementById('body').innerHTML =
-    '<table><thead><tr><th style="text-align:left">앱</th><th>우리 버전</th><th>마켓(Play)</th><th>상태</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    '<table><thead><tr><th style="text-align:left">앱</th><th>우리 버전</th><th>마켓(Play)</th><th>다운로드</th><th>상태</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 function load(){
   document.getElementById('body').innerHTML='<div class="loading">불러오는 중…</div>';
