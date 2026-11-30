@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 20:11 KST",
+ "generated": "2026-12-01 02:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -31,7 +31,7 @@
    "pkg": "me.yogurthelp.tel",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 17997,
+   "installs": 18000,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -64,7 +64,7 @@
    "pkg": "me.yogurthelp.loan",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 277,
+   "installs": 278,
    "installsMin": 100,
    "note": "",
    "status": "local_ahead"
@@ -163,7 +163,7 @@
    "pkg": "me.yogurthelp.salary",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 42016,
+   "installs": 42018,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -229,7 +229,7 @@
    "pkg": "me.yogurthelp.tv",
    "target": "5.2.2",
    "play": "5.2.1",
-   "installs": 1838,
+   "installs": 1839,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
