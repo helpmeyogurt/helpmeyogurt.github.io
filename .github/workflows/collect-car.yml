@@ -38,9 +38,12 @@ jobs:
             echo "attempt $i failed; retrying in 60s"
             sleep 60
           done
+          # 원본 장애가 계속되면 기존 데이터(지난달 이후분)를 유지하고 신선도만 갱신
+          node tools/collect_car_month.js car/month.json --keep-on-fail && exit 0
           exit 1
 
       - name: Collect upcoming models
+        continue-on-error: true   # 같은 원본(다나와) — 장애 시에도 판매 데이터 커밋은 진행
         run: |
           for i in 1 2 3; do
             node tools/collect_car_coming.js car/coming.json && exit 0

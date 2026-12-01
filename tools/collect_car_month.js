@@ -122,4 +122,24 @@ function carItems(html) {
 
   fs.writeFileSync(OUT, JSON.stringify(out));
   console.log('저장: ' + OUT + ' (kor ' + out.kor.ym + '=' + itemsK.length + ', imp ' + out.imp.ym + '=' + out.imp.items.length + '/' + out.impAll.items.length + ', ' + Math.round(fs.statSync(OUT).size / 1024) + 'KB)');
-})().catch(e => { console.error('수집 실패: ' + e.message); process.exit(1); });
+})().catch(e => {
+  console.error('수집 실패: ' + e.message);
+  // --keep-on-fail (워크플로 마지막 시도): 원본(다나와) 장애가 길어질 때, 기존 파일의 국산 집계월이
+  // 지난달 이후면 데이터는 그대로 두고 dateKey만 갱신 → 앱 신선도 검사(2일)를 통과해 수집분을 계속 표시.
+  // 지난달보다 오래된 데이터면 갱신하지 않음(앱은 라이브 크롤로 폴백). srcFail = 원본 실패 기록.
+  if (process.argv.includes('--keep-on-fail')) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+      const k = dateKey(), y = Number(k.slice(0, 4)), m = Number(k.slice(4, 6));
+      const lastYm = m === 1 ? (y - 1) + '12' : '' + y + p2(m - 1);
+      if (prev.kor && String(prev.kor.ym) >= lastYm) {
+        prev.dateKey = k; prev.srcFail = genStamp();
+        fs.writeFileSync(OUT, JSON.stringify(prev));
+        console.log('원본 실패 — 기존 국산 ' + prev.kor.ym + ' 유지, dateKey ' + k + '로 갱신');
+        process.exit(0);
+      }
+      console.log('기존 국산 ' + (prev.kor && prev.kor.ym) + '이 ' + lastYm + '보다 오래됨 → 갱신 안 함');
+    } catch (_) { /* 이전 파일 없음 */ }
+  }
+  process.exit(1);
+});
