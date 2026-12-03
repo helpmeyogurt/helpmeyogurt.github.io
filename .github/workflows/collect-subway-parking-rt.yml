@@ -1,0 +1,60 @@
+# 지하철 환승주차장 실시간 주차 가능 대수 → subway/transfer_parking_rt.json.enc (전용 키로 암호화).
+# 평소에는 상주 루프(collect-live)가 20분마다 직접 돌리고, 이 워크플로는 루프가 멈췄을 때의 폴백·수동 실행용.
+name: collect-subway-parking-rt
+
+on:
+  schedule:
+    - cron: '5,25,45 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: collect-subway-parking-rt
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    uses: ./.github/workflows/live-gate.yml
+
+  collect:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.run != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Collect realtime parking
+        env:
+          SEOUL_KEY: ${{ secrets.SEOUL_KEY }}
+          DATAGO_KEY: ${{ secrets.DATAGO_TOOL_KEY }}
+          SUBWAY_KEY: ${{ secrets.SUBWAY_KEY }}
+        run: |
+          for i in 1 2 3; do
+            node tools/collect_transfer_parking_rt.js subway && exit 0
+            echo "attempt $i failed; retrying in 30s"
+            sleep 30
+          done
+          exit 1
+
+      - name: Commit & push
+        run: |
+          git config user.name 'yogurt'
+          git config user.email '60679462+helpmeyogurt@users.noreply.github.com'
+          git add subway/transfer_parking_rt.json.enc
+          git diff --cached --quiet && echo 'no change' && exit 0
+          git commit -m "subway: 실시간 주차 $(TZ=Asia/Seoul date +%m-%d\ %H:%M)"
+          for i in 1 2 3 4; do
+            git push origin main && exit 0
+            sleep $((i * 5))
+            git fetch origin main && git rebase --onto origin/main HEAD~1
+          done
+          exit 1

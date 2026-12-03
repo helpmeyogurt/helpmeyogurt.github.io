@@ -39,4 +39,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           DATAGO_KEY: ${{ secrets.DATAGO_TOOL_KEY }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
+          SEOUL_KEY: ${{ secrets.SEOUL_KEY }}
+          SUBWAY_KEY: ${{ secrets.SUBWAY_KEY }}
         run: node tools/live_loop.js

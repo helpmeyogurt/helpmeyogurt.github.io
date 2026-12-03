@@ -33,6 +33,7 @@ const INLINE = [
   { key: 'air', wf: 'collect-air.yml', at: [25, 55], period: 30, script: 'tools/collect_tool_ext.js', args: [], env: { PART: 'air' }, files: ['tool/air.json'], tries: 2, timeout: 180 },
   { key: 'base', wf: 'collect-base.yml', at: [35], period: 60, script: 'tools/collect_base_rates.js', args: ['intrate/base.json'], files: ['intrate/base.json'], tries: 2, timeout: 120 },
   { key: 'play-versions', wf: 'collect-play-versions.yml', at: [5], period: 60, script: 'tools/collect_play_versions.js', args: [], files: ['versions.json'], tries: 2, timeout: 180 },
+  { key: 'subway-parking', wf: 'collect-subway-parking-rt.yml', at: [5, 25, 45], period: 20, script: 'tools/collect_transfer_parking_rt.js', args: ['subway'], files: ['subway/transfer_parking_rt.json.enc'], tries: 2, timeout: 120 },
 ];
 const INLINE_WF = new Set(INLINE.map(c => c.wf).concat(['collect-live.yml']));
 

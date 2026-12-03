@@ -1,0 +1,59 @@
+# 지하철 환승주차장 목록(역·주차장·면수·요금 + 실시간 연계 표시) → subway/transfer_parking.json.enc (전용 키로 암호화).
+# 원본 CSV가 거의 안 바뀌므로 주 1회. 시설 목록 조회는 끄고(TS_MAX_PAGES=0) 저장된 subway/ts_index.json으로 매칭한다.
+name: collect-subway-parking
+
+on:
+  schedule:
+    - cron: '45 19 * * 0'   # KST 월 04:45
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: collect-subway-parking
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    uses: ./.github/workflows/live-gate.yml
+
+  collect:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.run != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Collect transfer parking list
+        env:
+          SEOUL_KEY: ${{ secrets.SEOUL_KEY }}
+          DATAGO_KEY: ${{ secrets.DATAGO_TOOL_KEY }}
+          SUBWAY_KEY: ${{ secrets.SUBWAY_KEY }}
+          TS_MAX_PAGES: '0'
+        run: |
+          for i in 1 2 3; do
+            node tools/collect_transfer_parking.js subway && exit 0
+            echo "attempt $i failed; retrying in 60s"
+            sleep 60
+          done
+          exit 1
+
+      - name: Commit & push
+        run: |
+          git config user.name 'yogurt'
+          git config user.email '60679462+helpmeyogurt@users.noreply.github.com'
+          git add subway/transfer_parking.json.enc subway/ts_index.json
+          git diff --cached --quiet && echo 'no change' && exit 0
+          git commit -m "subway: 환승주차장 목록 갱신 $(TZ=Asia/Seoul date +%m-%d)"
+          for i in 1 2 3 4; do
+            git push origin main && exit 0
+            sleep $((i * 5))
+            git fetch origin main && git rebase --onto origin/main HEAD~1
+          done
+          exit 1
