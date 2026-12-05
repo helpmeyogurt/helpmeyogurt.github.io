@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 23:12 KST",
+ "generated": "2026-12-06 00:12 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -141,7 +141,7 @@
    "pkg": "me.yogurthelp.realtydata",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 40,
+   "installs": 41,
    "installsMin": 10,
    "note": "",
    "status": "local_ahead"
@@ -251,7 +251,7 @@
    "pkg": "me.yogurthelp.book",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 541,
+   "installs": 542,
    "installsMin": 500,
    "note": "",
    "status": "local_ahead"
