@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 01:12 KST",
+ "generated": "2026-12-06 03:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -9,7 +9,7 @@
    "pkg": "me.yogurthelp.weather",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 3153,
+   "installs": 3154,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
