@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 00:12 KST",
+ "generated": "2026-12-06 01:12 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -229,7 +229,7 @@
    "pkg": "me.yogurthelp.tv",
    "target": "5.2.2",
    "play": "5.2.1",
-   "installs": 1839,
+   "installs": 1840,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
@@ -240,7 +240,7 @@
    "pkg": "me.yogurthelp.music",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 989,
+   "installs": 990,
    "installsMin": 500,
    "note": "",
    "status": "local_ahead"
@@ -295,7 +295,7 @@
    "pkg": "me.yogurthelp.tour",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 32,
+   "installs": 33,
    "installsMin": 10,
    "note": "",
    "status": "local_ahead"
