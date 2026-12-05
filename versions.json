@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 22:12 KST",
+ "generated": "2026-12-05 23:12 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -130,7 +130,7 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 22370,
+   "installs": 22374,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -207,7 +207,7 @@
    "pkg": "me.yogurthelp.car",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 216,
+   "installs": 217,
    "installsMin": 100,
    "note": "",
    "status": "local_ahead"
@@ -262,7 +262,7 @@
    "pkg": "me.yogurthelp.perform",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 30,
+   "installs": 31,
    "installsMin": 10,
    "note": "",
    "status": "local_ahead"
