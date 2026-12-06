@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 01:06 KST",
+ "generated": "2026-12-07 02:10 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -53,7 +53,7 @@
    "pkg": "me.yogurthelp.dep",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 6899,
+   "installs": 6900,
    "installsMin": 5000,
    "note": "",
    "status": "local_ahead"
@@ -86,7 +86,7 @@
    "pkg": "me.yogurthelp.stock",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 1019,
+   "installs": 1020,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
@@ -218,7 +218,7 @@
    "pkg": "me.yogurthelp.movie",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 981,
+   "installs": 982,
    "installsMin": 500,
    "note": "",
    "status": "local_ahead"
