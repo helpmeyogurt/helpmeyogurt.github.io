@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 22:11 KST",
+ "generated": "2026-12-06 22:17 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -42,7 +42,7 @@
    "pkg": "me.yogurthelp.intrate",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 939,
+   "installs": 940,
    "installsMin": 500,
    "note": "",
    "status": "local_ahead"
@@ -130,7 +130,7 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 22378,
+   "installs": 22374,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
