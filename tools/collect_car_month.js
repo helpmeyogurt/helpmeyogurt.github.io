@@ -1,6 +1,6 @@
 // car 국내 월간 판매 수집 — GitHub Actions 일 1회 (0901 국산/수입 최신월 스냅샷).
 //  · 소스가 월 단위 갱신이라 최신월만 수집 — 과거월 조회는 앱이 기존 라이브 크롤 폴백.
-//  · 파싱 규칙 = 앱 렌더러(ygt_car_kor_month.js)와 동일 split.
+//  · 2026-12 다나와 개편(Next.js): 주소 /auto/record, 브라우저형 헤더 필요, 표 데이터는 페이지에 실린 RSC 페이로드의 rows[]에서 읽음.
 //  · dateKey는 매 실행 갱신(변경 없어도 커밋) — 앱의 "최근 수집분" 신선도 판정용.
 //  · 출력: car/month.json {dateKey, generated, kor:{ym,label,items[50]}, imp:{ym,label,items[50]}}
 //
@@ -13,7 +13,7 @@ const https = require('https');
 const zlib = require('zlib');
 
 const OUT = process.argv[2] || 'car/month.json';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 function req(url, opts) {
   opts = opts || {};
@@ -22,7 +22,8 @@ function req(url, opts) {
     const mod = u.protocol === 'http:' ? http : https;
     const r = mod.request({
       hostname: u.hostname, path: u.pathname + u.search, method: 'GET',
-      headers: { 'User-Agent': UA, 'Accept': '*/*', 'Accept-Language': 'ko', 'Accept-Encoding': 'gzip' },
+      headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'ko-KR,ko;q=0.9', 'Accept-Encoding': 'gzip',
+        'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none', 'Upgrade-Insecure-Requests': '1' },
       timeout: 45000,
     }, (res) => {
       if (res.statusCode >= 301 && res.statusCode <= 308 && res.headers.location && (opts._redir || 0) < 3) {
@@ -55,7 +56,7 @@ const p2 = n => (n < 10 ? '0' : '') + n;
 function dateKey() { const d = kstNow(); return '' + d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()); }
 function genStamp() { const d = kstNow(); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ' KST'; }
 
-const BASE = 'https://auto.danawa.com/auto/';
+const BASE = 'https://auto.danawa.com/auto/record';
 const BRAND_K = '303,304,307,312,316,326,321,322,337';
 // 구버전 앱 렌더러가 아는 수입 브랜드(모르는 코드는 brandCode()에서 예외 → 화면 안 뜸)
 const BRAND_F_OLD = '362,349,371,376,413,422,459,367,394,399,381,440,390,385,358,427,491,486,514,509,500,610,569,573,546,587,611,583';
@@ -63,53 +64,68 @@ const BRAND_F_OLD = '362,349,371,376,413,422,459,367,394,399,381,440,390,385,358
 const BRAND_F = BRAND_F_OLD + ',380,458,586,602,436';
 const OLD_SET = new Set(BRAND_F_OLD.split(','));
 
-// 렌더러와 동일 split 파싱
-function carItems(html) {
-  const result = html.split("<td><input type='checkbox'");
+const K_SET = new Set(BRAND_K.split(','));
+const F_SET = new Set(BRAND_F.split(','));
+
+// 페이지에 실린 RSC 페이로드(self.__next_f.push) → { ym, rows[] }
+function parsePage(html) {
+  let rsc = '';
+  for (const m of html.matchAll(/self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)<\/script>/g)) {
+    try { rsc += JSON.parse('"' + m[1] + '"'); } catch (e) { /* 깨진 조각은 건너뜀 */ }
+  }
+  const mm = /"tab":"Model"[^{}]*?"month":"(\d{4})-(\d{2})-00"/.exec(rsc);
+  const i = rsc.indexOf('"rows":[{"rank":');
+  let rows = [];
+  if (i >= 0) {
+    const st = i + 7;
+    let depth = 0, inStr = false, esc = false, end = -1;
+    for (let k = st; k < rsc.length; k++) {
+      const c = rsc[k];
+      if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true;
+      else if (c === '[' || c === '{') depth++;
+      else if (c === ']' || c === '}') { depth--; if (depth === 0) { end = k + 1; break; } }
+    }
+    if (end > 0) rows = JSON.parse(rsc.slice(st, end));
+  }
+  return { ym: mm ? mm[1] + mm[2] : '', rows };
+}
+// rows → 앱 형식. allow에 있는 브랜드만 남기고 순위를 다시 매김(예전엔 브랜드 지정 조회라 순위가 연속이었음)
+function carItems(rows, allow) {
   const items = [];
-  for (let i = 1; i < result.length && items.length < 50; i++) {
-    try {
-      items.push({
-        title: result[i].split("title='")[1].split("'")[0].trim(),
-        bcode: result[i].split("brand='")[1].split("'")[0].trim(),
-        rank: result[i].split("<td class='rank'>")[1].split('</td>')[0].trim(),
-        img: result[i].split("<img src='")[1].split("'")[0].trim(),
-        sale: result[i].split("<td class='num'>")[1].split('<button')[0].trim(),
-        share: result[i].split("<td class='rate right'>")[1].split('</td>')[0].trim(),
-      });
-    } catch (e) { /* 행 파싱 실패는 건너뜀 */ }
+  for (const r of rows) {
+    if (!r || !r.name || !r.model || !allow.has(String(r.brand)) || !(r.count > 0)) continue;
+    items.push({
+      title: String(r.name).trim(), bcode: String(r.brand), rank: String(items.length + 1),
+      img: 'https://autoimg.danawa.com/photo/' + r.model + '/model_200.png',
+      sale: Number(r.count).toLocaleString('en-US'), share: r.share + '%',
+    });
+    if (items.length >= 50) break;
   }
   return items;
 }
+const label = ym => ym.slice(0, 4) + '년 ' + ym.slice(4) + '월';
 
 (async () => {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-
-  // 1) 최신 집계월 감지 (국산/수입 별도)
-  const front = await req(BASE + '?Work=record');
-  const yK = Number(front.split("<div class='cmnt'>국산차 ")[1].split('년')[0].trim());
-  const mK = Number(front.split("<div class='cmnt'>국산차 ")[1].split('년')[1].split('월')[0].trim());
-  const yF = Number(front.split("<div class='cmnt'>해외차 ")[1].split('년')[0].trim());
-  const mF = Number(front.split("<div class='cmnt'>해외차 ")[1].split('년')[1].split('월')[0].trim());
-  if (!yK || !mK || !yF || !mF) throw new Error('최신월 감지 실패');
-
   const out = { dateKey: dateKey(), generated: genStamp() };
 
-  // 2) 국산 최신월
-  await sleep(700);
-  const htmlK = await req(BASE + '?pcUse=y&Work=record&Brand=' + BRAND_K + '&Month=' + yK + '-' + p2(mK) + '-00');
-  const itemsK = carItems(htmlK);
+  // 1) 국산 최신월 (Month를 안 주면 최신 집계월이 열림)
+  const pk = parsePage(await req(BASE + '?Tab=Model&Nation=domestic'));
+  if (!pk.ym) throw new Error('국산 최신월 감지 실패');
+  const itemsK = carItems(pk.rows, K_SET);
   if (itemsK.length < 30) throw new Error('국산 파싱 부족: ' + itemsK.length);
-  out.kor = { ym: '' + yK + p2(mK), label: yK + '년 ' + p2(mK) + '월', items: itemsK };
+  out.kor = { ym: pk.ym, label: label(pk.ym), items: itemsK };
 
-  // 3) 수입 최신월
-  await sleep(700);
-  const htmlF = await req(BASE + '?pcUse=y&Work=record&Tab=Model&Brand=' + BRAND_F + '&Month=' + yF + '-' + p2(mF) + '-00');
-  const itemsF = carItems(htmlF);
+  // 2) 수입 최신월
+  await sleep(1500);
+  const pf = parsePage(await req(BASE + '?Tab=Model&Nation=export'));
+  if (!pf.ym) throw new Error('수입 최신월 감지 실패');
+  const itemsF = carItems(pf.rows, F_SET);
   if (itemsF.length < 30) throw new Error('수입 파싱 부족: ' + itemsF.length);
-  // imp = 구버전 앱용(아는 브랜드만), impAll = 새 앱용(전체). 순위는 원본 그대로(구버전 목록엔 빈 순위가 생길 수 있음)
-  out.imp = { ym: '' + yF + p2(mF), label: yF + '년 ' + p2(mF) + '월', items: itemsF.filter(x => OLD_SET.has(x.bcode)) };
-  out.impAll = { ym: out.imp.ym, label: out.imp.label, items: itemsF };
+  // imp = 구버전 앱용(아는 브랜드만), impAll = 새 앱용(전체). 순위는 전체 기준 그대로(구버전 목록엔 빈 순위가 생길 수 있음)
+  out.imp = { ym: pf.ym, label: label(pf.ym), items: itemsF.filter(x => OLD_SET.has(x.bcode)) };
+  out.impAll = { ym: pf.ym, label: label(pf.ym), items: itemsF };
 
   // 이미 더 최근 달이 들어 있으면(수동 입력 등) 덮어쓰지 않음 — 다나와가 그 달을 올리면(같은 달) 그때 교체
   try {
