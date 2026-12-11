@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 10:11 KST",
+ "generated": "2026-12-11 11:11 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -31,7 +31,7 @@
    "pkg": "me.yogurthelp.tel",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 18037,
+   "installs": 18078,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -119,7 +119,7 @@
    "pkg": "me.yogurthelp.realtyprice",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 18513,
+   "installs": 18517,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -130,7 +130,7 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 22387,
+   "installs": 22389,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -229,7 +229,7 @@
    "pkg": "me.yogurthelp.tv",
    "target": "5.2.2",
    "play": "5.2.1",
-   "installs": 1840,
+   "installs": 1842,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
@@ -240,7 +240,7 @@
    "pkg": "me.yogurthelp.music",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 990,
+   "installs": 991,
    "installsMin": 500,
    "note": "",
    "status": "local_ahead"
