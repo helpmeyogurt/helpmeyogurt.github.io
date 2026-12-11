@@ -26,7 +26,8 @@ const START = Date.now();
 const INLINE = [
   { key: 'news-hot', wf: 'collect-news-hot.yml', at: [5, 15, 25, 35, 45, 55], period: 10, script: 'tools/collect_news_hot.js', args: ['news/hot.json'], files: ['news/hot.json'], tries: 2, timeout: 120 },
   { key: 'weather', wf: 'collect-weather.yml', at: [5, 25, 45], period: 20, script: 'tools/collect_weather.js', args: [], files: ['weather/now.json', 'weather/regions.json'], tries: 2, timeout: 300 },
-  { key: 'news-rank', wf: 'collect-news-rank.yml', at: [15, 35, 55], period: 20, script: 'tools/collect_news_rank.js', args: ['news/rank.json'], files: ['news/rank.json'], tries: 2, timeout: 150 },
+  // news-rank는 여기 없음: 루프 서버(같은 IP 상주)에서 부르면 원본이 계속 timeout(2026-12-08~ 첫 회만 성공)
+  //  → collect-news-rank.yml의 cron 시각에 단독 워크플로(새 서버)를 깨우는 쪽으로 옮김.
   { key: 'movie-realtime', wf: 'collect-movie-realtime.yml', at: [5, 25, 45], period: 20, script: 'tools/collect_movie_realtime.js', args: ['movie/realtime_snapshot.json'], files: ['movie/realtime_snapshot.json'], tries: 2, timeout: 150 },
   { key: 'music-now', wf: 'collect-music-now.yml', at: [15, 45], period: 30, script: 'tools/collect_music_now.js', args: ['music/now.json'], files: ['music/now.json'], tries: 2, timeout: 150 },
   { key: 'aladin-now', wf: 'collect-aladin-now.yml', at: [15, 45], period: 30, script: 'tools/collect_aladin_now.js', args: ['book/aladin_now.json'], files: ['book/aladin_now.json'], tries: 2, timeout: 150 },
@@ -144,6 +145,7 @@ function tick(d) {
   sync();
   const st = readStatus();
   st.collectors = st.collectors || {};
+  for (const k of Object.keys(st.collectors)) if (!INLINE.some(c => c.key === k)) delete st.collectors[k];   // 루프에서 빠진 수집기 기록 정리
   const due = INLINE.filter(c => isDue(c, d, st));
   const touched = new Set([STATUS_FILE]);
   for (const c of due) {

@@ -4,7 +4,7 @@ name: collect-news-rank
 
 on:
   schedule:
-    - cron: '12,32,52 * * * *'   # 20분 주기(정각 회피) — 스로틀링으로 간격 벌어져도 앱 신선도(8h) 내 유지
+    - cron: '12,42 * * * *'   # 30분 주기(정각 회피) — 상주 루프가 이 시각에 단독 실행을 깨움
   workflow_dispatch:
 
 permissions:

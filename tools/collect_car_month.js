@@ -106,38 +106,55 @@ function carItems(rows, allow) {
 }
 const label = ym => ym.slice(0, 4) + '년 ' + ym.slice(4) + '월';
 
+// 최신 집계월 순위. 달은 열렸는데 순위가 아직 비어 있으면(2026-12: 수입 11월이 빈 페이지) 직전 달로 내려가며 다시 받음.
+async function latest(nation, allow, name) {
+  let pg = parsePage(await req(BASE + '?Tab=Model&Nation=' + nation));
+  if (!pg.ym) throw new Error(name + ' 최신월 감지 실패');
+  let ym = pg.ym, items = carItems(pg.rows, allow);
+  for (let back = 0; items.length < 30 && back < 3; back++) {
+    const y = Number(ym.slice(0, 4)), m = Number(ym.slice(4));
+    const prevYm = m === 1 ? (y - 1) + '12' : '' + y + p2(m - 1);
+    console.log(name + ' ' + ym + ' 집계 전(' + items.length + '건) → ' + prevYm + ' 조회');
+    await sleep(1500);
+    pg = parsePage(await req(BASE + '?Tab=Model&Nation=' + nation + '&Month=' + prevYm.slice(0, 4) + '-' + prevYm.slice(4) + '-00'));
+    ym = prevYm;
+    items = pg.ym === prevYm ? carItems(pg.rows, allow) : [];   // 달 지정이 무시되면 쓰지 않음
+  }
+  if (items.length < 30) throw new Error(name + ' 파싱 부족: ' + items.length);
+  return { ym, items };
+}
+
 (async () => {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   const out = { dateKey: dateKey(), generated: genStamp() };
 
   // 1) 국산 최신월 (Month를 안 주면 최신 집계월이 열림)
-  const pk = parsePage(await req(BASE + '?Tab=Model&Nation=domestic'));
-  if (!pk.ym) throw new Error('국산 최신월 감지 실패');
-  const itemsK = carItems(pk.rows, K_SET);
-  if (itemsK.length < 30) throw new Error('국산 파싱 부족: ' + itemsK.length);
+  const pk = await latest('domestic', K_SET, '국산');
+  const itemsK = pk.items;
   out.kor = { ym: pk.ym, label: label(pk.ym), items: itemsK };
 
   // 2) 수입 최신월
   await sleep(1500);
-  const pf = parsePage(await req(BASE + '?Tab=Model&Nation=export'));
-  if (!pf.ym) throw new Error('수입 최신월 감지 실패');
-  const itemsF = carItems(pf.rows, F_SET);
-  if (itemsF.length < 30) throw new Error('수입 파싱 부족: ' + itemsF.length);
+  const pf = await latest('export', F_SET, '수입');
+  const itemsF = pf.items;
   // imp = 구버전 앱용(아는 브랜드만), impAll = 새 앱용(전체). 순위는 전체 기준 그대로(구버전 목록엔 빈 순위가 생길 수 있음)
   out.imp = { ym: pf.ym, label: label(pf.ym), items: itemsF.filter(x => OLD_SET.has(x.bcode)) };
   out.impAll = { ym: pf.ym, label: label(pf.ym), items: itemsF };
 
-  // 이미 더 최근 달이 들어 있으면(수동 입력 등) 덮어쓰지 않음 — 다나와가 그 달을 올리면(같은 달) 그때 교체
+  // 이미 더 최근 달이 들어 있으면(수동 입력 등) 덮어쓰지 않음.
+  // 수동 입력분(src 표기 있음)은 다나와가 같은 달을 올려도 그대로 둠 — 다음 달 집계가 올라오면 자동으로 교체.
   try {
     const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
     for (const k of ['kor', 'imp', 'impAll']) {
-      if (prev[k] && out[k] && String(prev[k].ym) > String(out[k].ym)) { out[k] = prev[k]; console.log(k + ': 기존 ' + prev[k].ym + '이 더 최근 → 유지'); }
+      if (!prev[k] || !out[k]) continue;
+      if (String(prev[k].ym) > String(out[k].ym)) { out[k] = prev[k]; console.log(k + ': 기존 ' + prev[k].ym + '이 더 최근 → 유지'); }
+      else if (prev[k].src && String(prev[k].ym) === String(out[k].ym)) { out[k] = prev[k]; console.log(k + ': ' + prev[k].ym + ' 수동 입력분 → 유지'); }
     }
     if (!prev.impAll && prev.imp && String(prev.imp.ym) > String(out.impAll.ym)) out.impAll = prev.imp;
   } catch (e) { /* 이전 파일 없음 */ }
 
   fs.writeFileSync(OUT, JSON.stringify(out));
-  console.log('저장: ' + OUT + ' (kor ' + out.kor.ym + '=' + itemsK.length + ', imp ' + out.imp.ym + '=' + out.imp.items.length + '/' + out.impAll.items.length + ', ' + Math.round(fs.statSync(OUT).size / 1024) + 'KB)');
+  console.log('저장: ' + OUT + ' (kor ' + out.kor.ym + '=' + out.kor.items.length + ', imp ' + out.imp.ym + '=' + out.imp.items.length + '/' + out.impAll.items.length + ', ' + Math.round(fs.statSync(OUT).size / 1024) + 'KB)');
 })().catch(e => {
   console.error('수집 실패: ' + e.message);
   // --keep-on-fail (워크플로 마지막 시도): 원본(다나와) 장애가 길어질 때, 기존 파일의 국산 집계월이
