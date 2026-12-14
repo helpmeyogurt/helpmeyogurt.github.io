@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 01:06 KST",
+ "generated": "2026-12-15 02:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -75,7 +75,7 @@
    "pkg": "me.yogurthelp.finance",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 488,
+   "installs": 489,
    "installsMin": 100,
    "note": "",
    "status": "local_ahead"
