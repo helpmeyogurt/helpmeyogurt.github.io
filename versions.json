@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 23:06 KST",
+ "generated": "2026-12-15 00:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -284,7 +284,7 @@
    "pkg": "me.yogurthelp.election",
    "target": "5.2.0",
    "play": "5.2.0",
-   "installs": 2416,
+   "installs": 2418,
    "installsMin": 1000,
    "note": "",
    "status": "same"
