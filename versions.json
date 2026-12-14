@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14 20:06 KST",
+ "generated": "2026-12-14 21:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -64,7 +64,7 @@
    "pkg": "me.yogurthelp.loan",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 279,
+   "installs": 281,
    "installsMin": 100,
    "note": "",
    "status": "local_ahead"
@@ -273,7 +273,7 @@
    "pkg": "me.yogurthelp.tool",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 72,
+   "installs": 73,
    "installsMin": 50,
    "note": "",
    "status": "local_ahead"
