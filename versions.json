@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 00:06 KST",
+ "generated": "2026-12-19 01:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -86,7 +86,7 @@
    "pkg": "me.yogurthelp.stock",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 1020,
+   "installs": 1021,
    "installsMin": 1000,
    "note": "",
    "status": "local_ahead"
