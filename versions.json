@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 08:07 KST",
+ "generated": "2026-12-23 09:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -130,7 +130,7 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 22423,
+   "installs": 22426,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
