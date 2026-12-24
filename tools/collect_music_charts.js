@@ -304,8 +304,10 @@ function bbParseChart(html) {
       const name = bbDecode(t.slice(t.indexOf('>') + 1).split('<')[0]);
       if (!name) continue;
       const after = t.slice(t.indexOf('</h3>'));
-      const am = after.match(/<span class="c-label[^"]*"[^>]*>([^<]+)</);
-      const artist = bbDecode(am ? am[1] : '');
+      // 가수: 제목 바로 뒤 c-label span. 가수 링크(<a>)가 들어간 행은 class 앞에 공백이 붙고
+      // 이름이 <a> 안에 있어, 예전 식이 다음 span(지난주 순위 숫자)을 가수로 집었다(2026-12).
+      const am = after.match(/<span class="\s*c-label[^"]*"[^>]*>([\s\S]*?)<\/span>/);
+      const artist = bbDecode(am ? am[1].replace(/<[^>]+>/g, ' ') : '');
       // 앨범아트: 행 내 첫 이미지 (lazy-src 우선 — 상위권 즉시로딩은 src에 직접)
       let image = '';
       const im = r.match(/data-lazy-src="(https:[^"]+)"/) || r.match(/<img[^>]+src="(https:\/\/charts-static\.billboard\.com[^"]+)"/);
