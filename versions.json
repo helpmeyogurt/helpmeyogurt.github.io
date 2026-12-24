@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25 04:06 KST",
+ "generated": "2026-12-25 05:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -44,7 +44,7 @@
    "play": "5.2.0",
    "installs": 940,
    "installsMin": 500,
-   "note": "HTTP 503",
+   "note": "",
    "status": "local_ahead"
   },
   {
