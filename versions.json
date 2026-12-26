@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 23:09 KST",
+ "generated": "2026-12-27 00:09 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -163,7 +163,7 @@
    "pkg": "me.yogurthelp.salary",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 42085,
+   "installs": 42086,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -284,7 +284,7 @@
    "pkg": "me.yogurthelp.election",
    "target": "5.2.0",
    "play": "5.2.0",
-   "installs": 2421,
+   "installs": 2422,
    "installsMin": 1000,
    "note": "",
    "status": "same"
