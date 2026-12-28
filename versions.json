@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 15:06 KST",
+ "generated": "2026-12-28 16:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -8,22 +8,22 @@
    "name": "날씨끝판왕",
    "pkg": "me.yogurthelp.weather",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.1",
    "installs": 3155,
    "installsMin": 1000,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "news",
    "name": "뉴스끝판왕",
    "pkg": "me.yogurthelp.news",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.1",
    "installs": 229,
    "installsMin": 100,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "tel",
@@ -74,11 +74,11 @@
    "name": "금융끝판왕",
    "pkg": "me.yogurthelp.finance",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.1",
    "installs": 489,
    "installsMin": 100,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "stock",
@@ -250,11 +250,11 @@
    "name": "베스트셀러끝판왕",
    "pkg": "me.yogurthelp.book",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.1",
    "installs": 542,
    "installsMin": 500,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "perform",
