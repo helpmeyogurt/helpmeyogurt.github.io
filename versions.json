@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28 13:06 KST",
+ "generated": "2026-12-28 14:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -228,22 +228,22 @@
    "name": "시청률끝판왕",
    "pkg": "me.yogurthelp.tv",
    "target": "5.2.2",
-   "play": "5.2.1",
+   "play": "5.2.2",
    "installs": 1845,
    "installsMin": 1000,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "music",
    "name": "음원차트끝판왕",
    "pkg": "me.yogurthelp.music",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.1",
    "installs": 992,
    "installsMin": 500,
    "note": "",
-   "status": "local_ahead"
+   "status": "same"
   },
   {
    "key": "book",
