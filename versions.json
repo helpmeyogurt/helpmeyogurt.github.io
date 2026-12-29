@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 02:06 KST",
+ "generated": "2026-12-30 03:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -31,7 +31,7 @@
    "pkg": "me.yogurthelp.tel",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 18191,
+   "installs": 18199,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -119,7 +119,7 @@
    "pkg": "me.yogurthelp.realtyprice",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 18524,
+   "installs": 18525,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
