@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 14:06 KST",
+ "generated": "2026-12-30 15:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -107,11 +107,11 @@
    "name": "실거래가끝판왕",
    "pkg": "me.yogurthelp.realtytrade",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.2",
    "installs": 755,
    "installsMin": 500,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "realtyprice",
