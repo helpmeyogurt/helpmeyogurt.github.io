@@ -2,6 +2,7 @@
 //  · 소스가 월 단위 갱신이라 최신월만 수집 — 과거월 조회는 앱이 기존 라이브 크롤 폴백.
 //  · 2026-12 다나와 개편(Next.js): 주소 /auto/record, 브라우저형 헤더 필요, 표 데이터는 페이지에 실린 RSC 페이로드의 rows[]에서 읽음.
 //  · dateKey는 매 실행 갱신(변경 없어도 커밋) — 앱의 "최근 수집분" 신선도 판정용.
+//  · 월별 보관: car/month/<년월>.json — 앱에 담긴 기록 이후의 지난달 조회용.
 //  · 출력: car/month.json {dateKey, generated, kor:{ym,label,items[50]}, imp:{ym,label,items[50]}}
 //
 // 사용: node collect_car_month.js [출력파일=car/month.json]
@@ -154,6 +155,21 @@ async function latest(nation, allow, name) {
   } catch (e) { /* 이전 파일 없음 */ }
 
   fs.writeFileSync(OUT, JSON.stringify(out));
+
+  // 월별 보관: <출력폴더>/month/<년월>.json {kor?, impAll?} — 최신월이 넘어간 뒤에도 지난달을 조회할 수 있게.
+  // 국산·수입의 최신월이 다를 수 있어 같은 달 파일에 각각 채워 넣는다. 내용이 같으면 다시 쓰지 않음.
+  const dir = path.join(path.dirname(OUT), 'month');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const k of ['kor', 'impAll']) {
+    if (!out[k] || !/^\d{6}$/.test(String(out[k].ym))) continue;
+    const mf = path.join(dir, out[k].ym + '.json');
+    let cur = {};
+    try { cur = JSON.parse(fs.readFileSync(mf, 'utf8')); } catch (e) { /* 새 달 */ }
+    if (JSON.stringify(cur[k]) === JSON.stringify(out[k])) continue;
+    cur[k] = out[k];
+    fs.writeFileSync(mf, JSON.stringify(cur));
+    console.log('월별 보관: ' + mf + ' ' + k + ' ' + out[k].items.length);
+  }
   console.log('저장: ' + OUT + ' (kor ' + out.kor.ym + '=' + out.kor.items.length + ', imp ' + out.imp.ym + '=' + out.imp.items.length + '/' + out.impAll.items.length + ', ' + Math.round(fs.statSync(OUT).size / 1024) + 'KB)');
 })().catch(e => {
   console.error('수집 실패: ' + e.message);
