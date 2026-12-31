@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 20:06 KST",
+ "generated": "2026-12-31 21:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -129,11 +129,11 @@
    "name": "부동산계산기끝판왕",
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.3",
    "installs": 22447,
    "installsMin": 10000,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "realtydata",
@@ -162,22 +162,22 @@
    "name": "월급계산기끝판왕",
    "pkg": "me.yogurthelp.salary",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.2",
    "installs": 42099,
    "installsMin": 10000,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "tax",
    "name": "세금정보끝판왕",
    "pkg": "me.yogurthelp.tax",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.4",
    "installs": 665,
    "installsMin": 500,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "phone",
@@ -206,11 +206,11 @@
    "name": "자동차순위끝판왕",
    "pkg": "me.yogurthelp.car",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.2",
    "installs": 217,
    "installsMin": 100,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "movie",
@@ -284,7 +284,7 @@
    "pkg": "me.yogurthelp.election",
    "target": "5.2.0",
    "play": "5.2.0",
-   "installs": 2424,
+   "installs": 2426,
    "installsMin": 1000,
    "note": "",
    "status": "same"
@@ -294,11 +294,11 @@
    "name": "여행끝판왕",
    "pkg": "me.yogurthelp.tour",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.4",
    "installs": 35,
    "installsMin": 10,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   }
  ]
 }
