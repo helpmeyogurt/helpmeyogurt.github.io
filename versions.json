@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 19:06 KST",
+ "generated": "2026-12-31 20:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -118,11 +118,11 @@
    "name": "공시가격끝판왕",
    "pkg": "me.yogurthelp.realtyprice",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.2",
    "installs": 18525,
    "installsMin": 10000,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "realtycal",
@@ -130,7 +130,7 @@
    "pkg": "me.yogurthelp.realtycal",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 22442,
+   "installs": 22447,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
@@ -151,11 +151,11 @@
    "name": "법률정보끝판왕",
    "pkg": "me.yogurthelp.law",
    "target": "5.2.1",
-   "play": "5.2.0",
+   "play": "5.2.3",
    "installs": 386,
    "installsMin": 100,
    "note": "",
-   "status": "local_ahead"
+   "status": "market_ahead"
   },
   {
    "key": "salary",
@@ -163,7 +163,7 @@
    "pkg": "me.yogurthelp.salary",
    "target": "5.2.1",
    "play": "5.2.0",
-   "installs": 42095,
+   "installs": 42099,
    "installsMin": 10000,
    "note": "",
    "status": "local_ahead"
