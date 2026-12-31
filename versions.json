@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31 21:06 KST",
+ "generated": "2026-12-31 22:06 KST",
  "okCount": 27,
  "total": 27,
  "apps": [
@@ -108,7 +108,7 @@
    "pkg": "me.yogurthelp.realtytrade",
    "target": "5.2.1",
    "play": "5.2.2",
-   "installs": 755,
+   "installs": 756,
    "installsMin": 500,
    "note": "",
    "status": "market_ahead"
